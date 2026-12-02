@@ -19,7 +19,7 @@ import requests
 import httpx
 from typing import List, Dict, Any, Optional
 from ..config import get_settings
-from .llm_service import get_llm
+from ..llm import extract_text_content, get_chat_model
 from .xhs_sign.sign_util import generate_request_params, splice_str, generate_x_b3_traceid, trans_cookies
 
 logger = logging.getLogger(__name__)
@@ -378,7 +378,9 @@ def search_xhs_attractions(city: str, keywords: str, language: str = "zh") -> st
 
     # ======== 轻量级提取过程 ========
     print(f"🧠 [XHS_SERVICE] 正在调用内联模型提纯小红书游记参数...")
-    llm = get_llm()
+    from langchain_core.messages import HumanMessage
+
+    llm = get_chat_model(temperature=0.1)
 
     # 根据目标语言构建翻译附加指令
     _lang = (language or "zh").strip().lower().split("-")[0]
@@ -424,11 +426,8 @@ JSON 返回示例:
 ]
 """
     try:
-        content = llm.invoke(
-            [{"role": "user", "content": extract_prompt}],
-            temperature=0.1,
-            stream=False,
-        )
+        response = llm.invoke([HumanMessage(content=extract_prompt)])
+        content = extract_text_content(response)
 
         json_match = re.search(r'\[.*\]', content, re.DOTALL)
         if json_match:

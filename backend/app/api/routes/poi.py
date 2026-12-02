@@ -108,14 +108,21 @@ async def proxy_attraction_image(name: Optional[str] = None, url: Optional[str] 
       用于代理行程数据中内嵌的直链。
     """
     from fastapi.responses import Response
+    from ...config import get_settings
     from ...services.xhs_service import (
         XHSImageProxyError,
         fetch_xhs_image_bytes,
         get_photo_bytes_from_xhs,
     )
+    from ...tools.amap_mcp import fetch_amap_photo_bytes_sync
 
     if name:
-        result = await get_photo_bytes_from_xhs(f"{name} 风景")
+        result = None
+        if (get_settings().xhs_cookie or "").strip():
+            result = await get_photo_bytes_from_xhs(f"{name} 风景")
+        if result is None:
+            # 零 Cookie 或小红书搜图失败时，自动回退高德 POI 官方实景图
+            result = await asyncio.to_thread(fetch_amap_photo_bytes_sync, name)
         if result is None:
             raise HTTPException(status_code=404, detail=f"未能获取 {name} 的景点图片")
         data, content_type = result
@@ -164,18 +171,21 @@ async def get_attraction_photo(name: str, city: Optional[str] = None):
         图片URL
     """
     try:
+        from ...config import get_settings
         from ...services.xhs_service import get_photo_from_xhs
-        
-        # 为了避免同名的流行歌曲（如许嵩的《断桥残雪》）、小说或人名干扰
-        # 强制带上前缀“景点”，能够绝对限定搜索范围在旅游打卡贴内
-        query_kw = f"{name} 风景"
-        photo_url = await get_photo_from_xhs(query_kw)
+        from ...tools.amap_mcp import get_amap_photo_url_sync
+
+        photo_url = ""
+        if (get_settings().xhs_cookie or "").strip():
+            query_kw = f"{name} 风景"
+            photo_url = await get_photo_from_xhs(query_kw)
 
         if not photo_url:
-            # 兜底：交由前端展示默认占位图
-            print(f"⚠️ 无法为 {name} 找到对应的小红书景点图片，返回空")
-            photo_url = ""
-            
+            photo_url = await asyncio.to_thread(get_amap_photo_url_sync, name, city or "")
+
+        if not photo_url:
+            print(f"⚠️ 无法为 {name} 找到景点图片，交由前端展示默认占位图")
+
         return {
             "success": True,
             "message": "获取图片成功",

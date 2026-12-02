@@ -1,10 +1,9 @@
 [project]
-name = "tripstar-backend"
+name = "backend"
 version = "2.1.0"
 description = "TripStar backend (migrating AI foundation to LangChain/LangGraph)"
 requires-python = ">=3.11,<3.14"
 dependencies = [
-    "hello-agents[protocols]>=0.2.4,<=0.2.9",
     "fastapi>=0.115.0",
     "uvicorn[standard]>=0.32.0",
     "pydantic>=2.0.0",
@@ -22,6 +21,11 @@ dependencies = [
     "pyexecjs>=1.5.1",
     "requests>=2.31.0",
     "aiosqlite>=0.20.0",
+    "langchain-openai>=1.1.9",
+    "langchain>=1.5.2",
+    "langgraph>=1.2.25",
+    "langchain-mcp-adapters>=0.3.2",
+    "pyyaml>=6.0.4",
 ]
 
 [tool.uv]

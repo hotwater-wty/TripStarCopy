@@ -1,16 +1,19 @@
-"""
-AI 行程问答服务
-基于 httpx 直接调用 OpenAI 兼容的 Chat Completions API，
-将当前旅行计划作为上下文注入,实现针对行程的智能问答
+"""AI 行程问答服务（基于 LangChain 1.x ChatModel）
+
+将当前旅行计划作为上下文注入标准消息序列，实现针对行程的智能伴游问答。
 """
 
-import os
+from __future__ import annotations
+
 import json
-import httpx
-from typing import List, Optional, Dict, Any
-from ..config import get_settings
+import os
+from typing import Any, Dict, List, Optional
 
-# ============ System Prompt ============
+import httpx
+from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage
+
+from ..llm import extract_text_content, get_chat_model, get_llm_config
+
 SYSTEM_PROMPT = """你是一个专业且贴心的私人旅行管家「旅途星辰AI」。
 
 你当前正在为用户提供关于一份 **已生成的旅行计划** 的答疑服务。
@@ -25,41 +28,32 @@ SYSTEM_PROMPT = """你是一个专业且贴心的私人旅行管家「旅途星�
 5. 使用中文回答。"""
 
 
-def _get_llm_runtime_config() -> Dict[str, Any]:
-    """按请求实时读取 LLM 配置，支持前端设置页热更新。"""
-    settings = get_settings()
-
-    api_key = (
-        settings.openai_api_key
-        or os.getenv("LLM_API_KEY")
-        or os.getenv("OPENAI_API_KEY")
-        or ""
-    )
-    base_url = (
-        settings.openai_base_url
-        or os.getenv("LLM_BASE_URL")
-        or os.getenv("OPENAI_BASE_URL")
-        or "https://api.openai.com/v1"
-    )
-    model_id = (
-        settings.openai_model
-        or os.getenv("LLM_MODEL_ID")
-        or os.getenv("OPENAI_MODEL")
-        or "gpt-4"
-    )
-    timeout = int(os.getenv("LLM_TIMEOUT", "120"))
-
-    return {
-        "api_key": api_key.strip(),
-        "base_url": base_url.rstrip("/"),
-        "model_id": model_id.strip(),
-        "timeout": timeout,
-    }
-
-
 def _build_context_message(trip_plan_dict: Dict[str, Any]) -> str:
-    """将旅行计划转化为上下文文本"""
+    """将旅行计划序列化为上下文消息文本。"""
     return f"【当前旅行计划】\n```json\n{json.dumps(trip_plan_dict, ensure_ascii=False, indent=2)}\n```"
+
+
+def build_chat_messages(
+    message: str,
+    trip_plan_dict: Dict[str, Any],
+    history: Optional[List[Dict[str, str]]] = None,
+) -> List[BaseMessage]:
+    """将业务入参组装为 LangChain 标准消息列表。"""
+    messages: List[BaseMessage] = [
+        SystemMessage(content=SYSTEM_PROMPT),
+        HumanMessage(content=_build_context_message(trip_plan_dict)),
+    ]
+
+    for item in history or []:
+        role = (item.get("role") or "user").strip().lower()
+        content = item.get("content", "")
+        if role == "assistant":
+            messages.append(AIMessage(content=content))
+        else:
+            messages.append(HumanMessage(content=content))
+
+    messages.append(HumanMessage(content=message))
+    return messages
 
 
 async def chat_with_trip_context(
@@ -67,60 +61,19 @@ async def chat_with_trip_context(
     trip_plan_dict: Dict[str, Any],
     history: Optional[List[Dict[str, str]]] = None,
 ) -> str:
-    """
-    使用 LLM 回答关于当前行程的用户提问
-
-    Args:
-        message: 用户的提问
-        trip_plan_dict: 当前旅行计划 (dict 格式)
-        history: 可选的历史对话 [{"role": "user"/"assistant", "content": "..."}]
-
-    Returns:
-        AI 的回复文本
-    """
-    # 构造消息列表
-    llm_config = _get_llm_runtime_config()
+    """使用 LangChain ChatModel 回答关于当前行程的用户提问。"""
+    llm_config = get_llm_config()
     if not llm_config["api_key"]:
         return "抱歉，AI 服务尚未配置 API Key，请先在设置页面中完成配置。"
 
-    messages = [
-        {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": _build_context_message(trip_plan_dict)},
-    ]
-
-    # 追加历史对话
-    if history:
-        for item in history:
-            messages.append({
-                "role": item.get("role", "user"),
-                "content": item.get("content", ""),
-            })
-
-    # 追加本次用户提问
-    messages.append({"role": "user", "content": message})
-
-    # 调用 LLM
-    url = f"{llm_config['base_url']}/chat/completions"
-    headers = {
-        "Content-Type": "application/json",
-        "Authorization": f"Bearer {llm_config['api_key']}",
-    }
-    payload = {
-        "model": llm_config["model_id"],
-        "messages": messages,
-        "temperature": 0.7,
-        "max_tokens": 1024,
-    }
+    chat_timeout = int(os.getenv("LLM_TIMEOUT", "120"))
+    llm = get_chat_model(temperature=0.7, timeout=chat_timeout, max_tokens=1024)
+    messages = build_chat_messages(message, trip_plan_dict, history)
 
     try:
-        async with httpx.AsyncClient(timeout=llm_config["timeout"], trust_env=False) as client:
-            response = await client.post(url, json=payload, headers=headers)
-            response.raise_for_status()
-            data = response.json()
-
-            reply = data["choices"][0]["message"]["content"]
-            return reply.strip()
-
+        response = await llm.ainvoke(messages)
+        reply = extract_text_content(response).strip()
+        return reply or "抱歉，暂时没有生成有效回复，请换一种方式提问 🙏"
     except httpx.HTTPStatusError as e:
         print(f"❌ LLM API 返回错误: {e.response.status_code} - {e.response.text}")
         return f"抱歉，AI 服务暂时出现问题 (HTTP {e.response.status_code})，请稍后重试 🙏"
@@ -129,4 +82,4 @@ async def chat_with_trip_context(
         return "抱歉，AI 回复超时了，请稍后再试 ⏳"
     except Exception as e:
         print(f"❌ LLM 调用异常: {e}")
-        return f"抱歉，AI 出现了意外错误，请稍后重试 🙏"
+        return "抱歉，AI 出现了意外错误，请稍后重试 🙏"

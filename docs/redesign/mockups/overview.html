@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1280" />
+<title>TripStar · 行程概览视觉稿</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Serif+SC:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="mockup.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="home.html" aria-label="TripStar 首页">
+    <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 2.2l2.5 7.3 7.3 2.5-7.3 2.5L12 21.8l-2.5-7.3L2.2 12l7.3-2.5L12 2.2z" fill="currentColor"/>
+      <circle cx="12" cy="12" r="1.6" fill="#0b1117"/>
+    </svg>
+    <span class="brand-name">TripStar</span>
+    <span class="brand-cn">旅途星辰</span>
+  </a>
+  <span class="topbar-context">北京 · 2 天行程</span>
+  <div class="topbar-spacer"></div>
+  <button class="btn btn-ghost btn-sm btn-amber-ink" id="chatToggle" type="button" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2z"/></svg>
+    行程问答
+  </button>
+  <button class="btn btn-ghost btn-sm" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
+    编辑行程
+  </button>
+  <button class="btn btn-primary btn-sm" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+    导出攻略
+  </button>
+  <button class="pill-select" type="button" aria-label="切换语言">
+    中文
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+  <button class="icon-btn" type="button" aria-label="运行时配置">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.04 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.04H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.09a1.7 1.7 0 0 0 1.02-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.04 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.09a1.7 1.7 0 0 0 1.56 1.02H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.04z"/></svg>
+  </button>
+</header>
+
+<div class="result-shell">
+  <aside class="sidenav">
+    <nav aria-label="行程区块">
+      <a class="sidenav-item is-active" href="overview.html" aria-current="page">
+        <svg class="sidenav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.2 5-5 2.2 2.2-5 5-2.2z"/></svg>
+        行程概览
+      </a>
+      <a class="sidenav-item" href="daily.html">
+        <svg class="sidenav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+        每日行程 <span class="sidenav-count">2 天</span>
+      </a>
+      <a class="sidenav-item" href="#">
+        <svg class="sidenav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M14.6 9.6c-.6-.9-1.5-1.3-2.6-1.3-1.5 0-2.6.8-2.6 1.9 0 2.7 5.4 1.3 5.4 4 0 1.1-1.1 2-2.8 2-1.3 0-2.4-.6-2.9-1.5"/></svg>
+        预算明细 <span class="sidenav-count">¥692</span>
+      </a>
+      <a class="sidenav-item" href="#">
+        <svg class="sidenav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.8 7-11a7 7 0 1 0-14 0c0 5.2 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        景点地图 <span class="sidenav-count">7 处</span>
+      </a>
+      <a class="sidenav-item" href="#">
+        <svg class="sidenav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+        天气信息 <span class="sidenav-count">2 天</span>
+      </a>
+      <a class="sidenav-item" href="#">
+        <svg class="sidenav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="9" r="2.5"/><circle cx="8" cy="18" r="2.5"/><path d="M8.2 7l7.4 1.4M7.2 8.4l.6 7.2M10.4 17.6l5.2-6.6"/></svg>
+        知识图谱
+      </a>
+    </nav>
+    <div class="sidenav-foot">
+      <div class="plan-id-label">Plan ID</div>
+      <div class="plan-id-row">
+        <code>c22d84c2</code>
+        <button class="icon-btn icon-btn-xs" type="button" aria-label="复制计划 ID" style="margin-left:auto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="result-main">
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">北京</h1>
+        <p class="page-sub">2026 年 12 月 22 日 — 12 月 23 日 · 2 天 · 7 个景点</p>
+      </div>
+    </div>
+
+    <!-- 指标条 -->
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-label">行程天数</div>
+        <div class="stat-value">2 <span class="unit">天</span></div>
+        <div class="stat-note">周二出发 · 周三返程</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">景点</div>
+        <div class="stat-value">7 <span class="unit">处</span></div>
+        <div class="stat-note">每日 3–4 站 · 3 处需预约</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">预估总费用</div>
+        <div class="stat-value">¥692</div>
+        <div class="stat-bar" aria-hidden="true">
+          <i style="width:17.6%;background:#ff8a3d"></i>
+          <i style="width:36.1%;background:#ffc46b"></i>
+          <i style="width:36.1%;background:#5cc8ae"></i>
+          <i style="width:10.2%;background:#7bc0e8"></i>
+        </div>
+        <div class="stat-note">门票 122 · 酒店 250 · 餐饮 250 · 交通 70</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">天气</div>
+        <div class="stat-value">0℃<span class="tilde">~</span>-8℃</div>
+        <div class="stat-note">22 日晴 · 23 日多云</div>
+      </div>
+    </div>
+
+    <!-- 路线一览 -->
+    <div class="sec-head">
+      <h2 class="sec-title">路线一览</h2>
+      <span class="sec-meta">点选站点卡片进入当日行程</span>
+      <div class="sec-spacer"></div>
+      <div class="day-pills" role="tablist" aria-label="选择天数">
+        <button class="day-pill is-active" type="button" role="tab" aria-selected="true" data-day="0">
+          <span class="dot"></span>第 1 天 <span class="muted">12/22 周二 · 晴 1℃</span>
+        </button>
+        <button class="day-pill" type="button" role="tab" aria-selected="false" data-day="1">
+          <span class="dot is-jade"></span>第 2 天 <span class="muted">12/23 周三 · 多云 0℃</span>
+        </button>
+      </div>
+      <div class="track-nav">
+        <button class="icon-btn icon-btn-xs" id="trackPrev" type="button" aria-label="向左滚动">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <span class="track-counter" id="trackCounter">1 / 4</span>
+        <button class="icon-btn icon-btn-xs" id="trackNext" type="button" aria-label="向右滚动">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="track-wrap">
+      <div class="track" id="track"></div>
+    </div>
+
+    <!-- 行前建议 -->
+    <div class="sec-head">
+      <h2 class="sec-title">行前建议</h2>
+      <span class="sec-meta">共 6 条</span>
+    </div>
+    <div class="advice" id="advice">
+      <div class="advice-list">
+        <div class="advice-item"><span class="num">1</span><span><b>预约优先：</b>故宫、天安门广场、雍和宫、恭王府均为实名限流场馆，出行前 1–7 天务必在官方小程序/公众号上完成预约（具体放票规则以官方最新公告为准），并全程携带身份证原件；博物馆类场馆周一闭馆，本行程日期为周二、周三，不受影响。</span></div>
+        <div class="advice-item"><span class="num">2</span><span><b>学生党福利：</b>若持全日制本科及以下学生证原件，故宫 20 元、天坛 7.5 元、雍和宫 12.5 元、恭王府 20 元、景山 1 元，可省下约一半门票，但线上购票入园会查验原件，研究生/成人教育不享受。</span></div>
+        <div class="advice-item"><span class="num">3</span><span><b>冬季保暖：</b>12 月下旬北京白天 0℃ 左右、夜间 -7~-8℃，景山等户外点位风寒更明显，建议羽绒服 + 抓绒 + 帽子手套 + 防滑保暖鞋，随身带保温杯；室内暖气足，采用洋葱式穿法便于调节。</span></div>
+        <div class="advice-item is-hidden"><span class="num">4</span><span><b>交通建议：</b>全程地铁最省时，推荐下载「亿通行」扫码进站；天安门—故宫—景山、什刹海—南锣鼓巷两段均适合步行串联，行程已按地理邻近排序，避免折返。</span></div>
+        <div class="advice-item is-hidden"><span class="num">5</span><span><b>错峰用餐：</b>故宫内餐厅 11:30 前后排队最长，可 11:00 提前用餐；什刹海、簋街晚餐 18:00 后需等位，可提前线上取号。</span></div>
+        <div class="advice-item is-hidden"><span class="num">6</span><span><b>时间节奏：</b>冬季 17:00 左右天黑，景点白天游览尽量安排在 8:30—16:30 之间，把胡同漫步、吃饭安排在夜间。</span></div>
+      </div>
+      <div class="advice-more">
+        <button class="advice-toggle" id="adviceToggle" type="button" aria-expanded="false">
+          <span id="adviceToggleText">展开全部 6 条</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- AI 行程问答抽屉 -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <div class="drawer-head">
+    <div class="drawer-title" id="drawerTitle">行程问答<small>基于当前北京 2 天行程回答</small></div>
+    <button class="icon-btn" id="drawerClose" type="button" aria-label="关闭问答">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <div class="msg msg-ai">您好！我可以基于这份北京行程回答问题，比如门票价格、是否适合老人、餐厅推荐。</div>
+    <div class="quick-list">
+      <button class="quick" type="button">第一天门票多少钱？</button>
+      <button class="quick" type="button">这个行程适合老人吗？</button>
+      <button class="quick" type="button">推荐的餐厅价格</button>
+    </div>
+    <div class="msg msg-user">第一天门票多少钱？</div>
+    <div class="msg msg-ai">第 1 天共 4 个景点：天安门广场免费（需实名预约），故宫博物院 40 元（淡季成人票），景山公园 2 元，什刹海免费，合计 42 元。</div>
+  </div>
+  <div class="drawer-foot">
+    <div class="input"><span class="placeholder">输入关于行程的问题…</span></div>
+    <button class="btn btn-primary" type="button">发送</button>
+  </div>
+</aside>
+
+<script>
+  const DAYS = [
+    { stops: [
+      { name: '天安门广场', addr: '北京市东城区东长安街（天安门城楼南侧）', dur: 60, price: '免费', free: true, reserve: true },
+      { name: '故宫博物院', addr: '北京市东城区景山前街 4 号', dur: 240, price: '¥40', free: false, reserve: true },
+      { name: '景山公园', addr: '北京市西城区景山西街 44 号', dur: 60, price: '¥2', free: false, reserve: false },
+      { name: '什刹海', addr: '北京市西城区羊房胡同甲 23 号附近', dur: 60, price: '免费', free: true, reserve: false },
+    ]},
+    { stops: [
+      { name: '天坛公园', addr: '北京市东城区天坛内东里 7 号', dur: 120, price: '¥15', free: false, reserve: false },
+      { name: '雍和宫', addr: '北京市东城区雍和宫大街 12 号', dur: 60, price: '¥25', free: false, reserve: true },
+      { name: '恭王府', addr: '北京市西城区前海西街 17 号', dur: 120, price: '¥40', free: false, reserve: true },
+    ]},
+  ];
+  const track = document.getElementById('track');
+  const counter = document.getElementById('trackCounter');
+  const pills = [...document.querySelectorAll('.day-pill')];
+
+  function renderDay(dayIndex) {
+    track.innerHTML = '';
+    DAYS[dayIndex].stops.forEach((s, i) => {
+      const img = `http://localhost:8000/api/poi/image?name=${encodeURIComponent(s.name)}`;
+      const card = document.createElement('a');
+      card.className = 'stop-card';
+      card.href = 'daily.html';
+      card.setAttribute('aria-label', `第 ${i + 1} 站 ${s.name}，进入第 ${dayIndex + 1} 天行程`);
+      card.innerHTML = `
+        <div class="photo">
+          <div class="plate"><span class="plate-seal">${s.name[0]}</span><span class="plate-name">${s.name}</span></div>
+          <img src="${img}" alt="" onerror="this.remove()" />
+        </div>
+        <div class="stop-body">
+          <span class="stop-index">第 ${i + 1} 站</span>
+          <span class="stop-name">${s.name}</span>
+          <span class="stop-addr">${s.addr}</span>
+          <span class="stop-meta">
+            <span>${s.dur} 分钟</span>
+            <span class="stop-price ${s.free ? 'is-free' : ''}">${s.price}</span>
+            ${s.reserve ? '<span class="chip chip-amber">需预约</span>' : ''}
+          </span>
+        </div>`;
+      track.appendChild(card);
+    });
+    counter.textContent = `1 / ${DAYS[dayIndex].stops.length}`;
+    track.scrollLeft = 0;
+  }
+
+  pills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      pills.forEach((p) => { p.classList.remove('is-active'); p.setAttribute('aria-selected', 'false'); });
+      pill.classList.add('is-active');
+      pill.setAttribute('aria-selected', 'true');
+      renderDay(Number(pill.dataset.day));
+    });
+  });
+  renderDay(0);
+
+  track.addEventListener('scroll', () => {
+    const card = track.querySelector('.stop-card');
+    if (!card) return;
+    const step = card.getBoundingClientRect().width + 14;
+    const current = Math.min(DAYS[Number(document.querySelector('.day-pill.is-active').dataset.day)].stops.length, Math.round(track.scrollLeft / step) + 1);
+    counter.textContent = `${current} / ${DAYS[Number(document.querySelector('.day-pill.is-active').dataset.day)].stops.length}`;
+  });
+  const scrollTrack = (dir) => track.scrollBy({ left: dir * 242, behavior: 'smooth' });
+  document.getElementById('trackPrev').addEventListener('click', () => scrollTrack(-1));
+  document.getElementById('trackNext').addEventListener('click', () => scrollTrack(1));
+
+  const advice = document.getElementById('advice');
+  const adviceToggle = document.getElementById('adviceToggle');
+  const adviceToggleText = document.getElementById('adviceToggleText');
+  adviceToggle.addEventListener('click', () => {
+    const expanded = advice.classList.toggle('is-expanded');
+    adviceToggle.setAttribute('aria-expanded', String(expanded));
+    adviceToggleText.textContent = expanded ? '收起建议' : '展开全部 6 条';
+  });
+
+  const openChat = () => { document.body.classList.add('chat-open'); document.getElementById('drawerClose').focus(); };
+  const closeChat = () => { document.body.classList.remove('chat-open'); document.getElementById('chatToggle').focus(); };
+  document.getElementById('chatToggle').addEventListener('click', openChat);
+  document.getElementById('drawerClose').addEventListener('click', closeChat);
+  document.getElementById('drawerBackdrop').addEventListener('click', closeChat);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('chat-open')) closeChat(); });
+  if (location.hash === '#chat') document.body.classList.add('chat-open');
+</script>
+</body>
+</html>

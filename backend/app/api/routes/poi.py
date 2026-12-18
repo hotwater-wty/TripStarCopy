@@ -98,12 +98,17 @@ async def search_poi(keywords: str, city: str = "北京"):
     summary="代理获取小红书图片",
     description="按景点名从缓存取图（miss 自动重搜新直链并立即下载），或代理白名单内的小红书稳定直链，规避 CDN 防盗链与时效签名（issue #28）"
 )
-async def proxy_attraction_image(name: Optional[str] = None, url: Optional[str] = None):
+async def proxy_attraction_image(
+    name: Optional[str] = None,
+    url: Optional[str] = None,
+    city: Optional[str] = None,
+):
     """
     代理小红书图片，二选一传参：
 
-    - name: 景点名。优先读关键词磁盘缓存；miss 时自动重搜新直链并立即下载
-      （搜索返回的直链约 1 分钟即失效，浏览器直接引用必然 403）。
+    - name: 景点名（可带 city 提高高德兜底命中率）。优先读关键词磁盘缓存；
+      miss 时自动重搜新直链并立即下载（搜索返回的直链约 1 分钟即失效，
+      浏览器直接引用必然 403）；无小红书结果时回退高德 POI 官方实景图。
     - url: 小红书稳定格式图片直链（仅限 *.xiaohongshu.com / *.xhscdn.com），
       用于代理行程数据中内嵌的直链。
     """
@@ -122,7 +127,7 @@ async def proxy_attraction_image(name: Optional[str] = None, url: Optional[str] 
             result = await get_photo_bytes_from_xhs(f"{name} 风景")
         if result is None:
             # 零 Cookie 或小红书搜图失败时，自动回退高德 POI 官方实景图
-            result = await asyncio.to_thread(fetch_amap_photo_bytes_sync, name)
+            result = await asyncio.to_thread(fetch_amap_photo_bytes_sync, name, city or "")
         if result is None:
             raise HTTPException(status_code=404, detail=f"未能获取 {name} 的景点图片")
         data, content_type = result

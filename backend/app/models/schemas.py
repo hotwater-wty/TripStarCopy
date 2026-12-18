@@ -286,3 +286,42 @@ class TripChatResponse(BaseModel):
     """行程问答响应"""
     success: bool = Field(default=True, description="是否成功")
     reply: str = Field(..., description="AI回复内容")
+
+
+# ============ 任务接口响应模型 ============
+
+class TripTaskCreated(BaseModel):
+    """提交规划任务后的响应"""
+    task_id: str
+    plan_id: str
+    status: str = Field(default="processing")
+    ws_url: str
+    message: str = Field(default="")
+
+
+class TripTaskStatusResponse(BaseModel):
+    """任务状态查询响应（各状态字段按需出现）"""
+    task_id: str
+    plan_id: str
+    status: str
+    stage: Optional[str] = None
+    progress: Optional[int] = None
+    message: Optional[str] = None
+    progress_text: Optional[str] = None
+    error: Optional[str] = None
+    request_payload: Optional[dict] = None
+    result: Optional[TripPlanResponse] = None
+
+
+class TripPlanUpdateRequest(BaseModel):
+    """保存编辑后的行程"""
+    plan: TripPlan
+
+
+class TripPlanUpdateResponse(BaseModel):
+    """保存行程后的响应（含重建后的知识图谱）"""
+    success: bool = True
+    message: str = Field(default="行程已保存")
+    plan_id: str
+    updated_at: str
+    result: Optional[TripPlanResponse] = None

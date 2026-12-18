@@ -31,7 +31,6 @@ export default defineConfig(({ mode }) => {
             if (!id.includes('node_modules')) return
             if (id.includes('echarts') || id.includes('zrender')) return 'echarts'
             if (id.includes('html2canvas')) return 'html2canvas'
-            if (id.includes('swiper')) return 'swiper'
             if (id.includes('amap-jsapi-loader') || id.includes('@googlemaps')) return 'maps'
           },
         },

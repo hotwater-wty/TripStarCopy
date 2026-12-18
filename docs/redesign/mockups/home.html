@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1280" />
+<title>TripStar · 首页视觉稿</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Serif+SC:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="mockup.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="home.html" aria-label="TripStar 首页">
+    <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 2.2l2.5 7.3 7.3 2.5-7.3 2.5L12 21.8l-2.5-7.3L2.2 12l7.3-2.5L12 2.2z" fill="currentColor"/>
+      <circle cx="12" cy="12" r="1.6" fill="#0b1117"/>
+    </svg>
+    <span class="brand-name">TripStar</span>
+    <span class="brand-cn">旅途星辰</span>
+  </a>
+  <div class="topbar-spacer"></div>
+  <button class="pill-select" type="button" aria-label="切换语言">
+    中文
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+  <a class="icon-btn" href="#" aria-label="GitHub 仓库">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .26.18.57.69.48A10 10 0 0 0 12 2z"/></svg>
+  </a>
+  <button class="icon-btn" type="button" aria-label="运行时配置">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.04 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.04H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.09a1.7 1.7 0 0 0 1.02-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.04 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.09a1.7 1.7 0 0 0 1.56 1.02H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.04z"/></svg>
+  </button>
+  <a class="btn btn-primary btn-sm" href="#slip">开始定制</a>
+</header>
+
+<main class="home-main">
+  <!-- 等高线底纹 + 暖色地平余光 -->
+  <svg class="contours" viewBox="0 0 1280 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="rgba(242,236,222,0.05)" stroke-width="1.1">
+      <path d="M-80 610 C 150 520, 330 660, 560 560 S 880 420, 1080 520 S 1300 560, 1400 480"/>
+      <path d="M-80 650 C 150 560, 330 700, 560 600 S 880 460, 1080 560 S 1300 600, 1400 520"/>
+      <path d="M-80 690 C 150 600, 330 740, 560 640 S 880 500, 1080 600 S 1300 640, 1400 560"/>
+      <path d="M-80 730 C 150 640, 330 780, 560 680 S 880 540, 1080 640 S 1300 680, 1400 600"/>
+      <path d="M-80 570 C 150 480, 330 620, 560 520 S 880 380, 1080 480 S 1300 520, 1400 440"/>
+      <path d="M-80 530 C 150 440, 330 580, 560 480 S 880 340, 1080 440 S 1300 480, 1400 400"/>
+    </g>
+    <g fill="none" stroke="rgba(255,138,61,0.22)" stroke-width="1.4" stroke-dasharray="2 7" stroke-linecap="round">
+      <path d="M 520 96 C 610 150, 700 90, 800 130 S 980 150, 1060 104"/>
+    </g>
+    <circle cx="520" cy="96" r="3.5" fill="#ff8a3d"/>
+    <circle cx="1060" cy="104" r="3.5" fill="#ff8a3d"/>
+  </svg>
+  <section class="hero">
+    <div class="glow"></div>
+    <div class="hero-copy">
+      <span class="eyebrow">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2z"/></svg>
+        AI 智能行程规划引擎
+      </span>
+      <h1 class="hero-title">
+        <span class="line">探索世界的</span>
+        <span class="line">每一种可能
+          <svg viewBox="0 0 210 14" fill="none" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M3 9 C 40 3, 80 12, 120 7 S 180 4, 207 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </h1>
+      <p class="hero-desc">告诉我目的地与偏好，AI 为你排好每一天的路线、门票、住宿与天气，一张出发单就能看懂整趟旅程。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#slip">开始定制行程
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#history">查看历史计划</a>
+      </div>
+      <div class="hero-facts">
+        <span><b>3</b> 份历史行程</span>
+        <span><b>7</b> 处景点自动配图与票价</span>
+        <span><b>6</b> 个区块：路线 · 预算 · 地图 · 天气</span>
+      </div>
+    </div>
+
+    <!-- 出发单 -->
+    <form class="slip" id="slip" aria-label="行程定制表单">
+      <div class="slip-head">
+        <div class="slip-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16v11H4z"/><path d="M4 6.5l8 6 8-6"/></svg>
+          出发单
+        </div>
+        <span class="slip-no">No. 2026-1222 · 北京</span>
+      </div>
+
+      <div class="step-head"><span class="step-no">01</span><span class="step-title">目的地与行程</span></div>
+      <div class="row-city">
+        <div>
+          <label class="field-label" for="city">目的地城市</label>
+          <div class="input is-focus">
+            <span>北京</span><span class="caret"></span>
+          </div>
+        </div>
+        <div>
+          <label class="field-label" for="days">停留天数</label>
+          <div class="stepper">
+            <button type="button" aria-label="减少一天">−</button>
+            <span class="val">2</span>
+            <span class="unit">天</span>
+            <button type="button" aria-label="增加一天">+</button>
+          </div>
+        </div>
+      </div>
+      <button class="add-city" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        添加城市（最多 5 城）
+      </button>
+
+      <div class="row-2" style="margin-top:10px">
+        <div>
+          <label class="field-label">出发日期</label>
+          <div class="input">
+            <span>2026-12-22</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="margin-left:auto"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+          </div>
+        </div>
+        <div>
+          <label class="field-label">返程日期</label>
+          <div class="input is-readonly">2026-12-23 · 共 2 天</div>
+        </div>
+      </div>
+
+      <div class="row-2" style="margin-top:10px">
+        <div>
+          <label class="field-label">交通方式</label>
+          <div class="seg" role="group" aria-label="交通方式">
+            <button type="button" class="is-on">公共交通</button>
+            <button type="button">自驾</button>
+            <button type="button">步行</button>
+            <button type="button">混合</button>
+          </div>
+        </div>
+        <div>
+          <label class="field-label">住宿风格</label>
+          <div class="seg" role="group" aria-label="住宿风格">
+            <button type="button" class="is-on">经济</button>
+            <button type="button">舒适</button>
+            <button type="button">奢华</button>
+            <button type="button">民宿</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-head"><span class="step-no">02</span><span class="step-title">旅行兴趣</span><span class="step-extra">已选 2 项</span></div>
+      <div class="chip-row" role="group" aria-label="旅行兴趣">
+        <button type="button" class="interest is-on">
+          <svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          历史文化
+        </button>
+        <button type="button" class="interest">自然风光</button>
+        <button type="button" class="interest is-on">
+          <svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          美食
+        </button>
+        <button type="button" class="interest">购物</button>
+        <button type="button" class="interest">艺术</button>
+        <button type="button" class="interest">休闲</button>
+      </div>
+
+      <div class="step-head"><span class="step-no">03</span><span class="step-title">特殊需求</span><span class="step-extra">选填</span></div>
+      <textarea class="input" placeholder="比如：带老人出行、想看升旗、对花粉过敏……" aria-label="特殊需求"></textarea>
+
+      <div class="slip-submit">
+        <button class="btn btn-primary" type="submit">开始规划旅程
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <span class="slip-hint">AI 将生成路线、门票与天气，通常需要 2–4 分钟</span>
+      </div>
+    </form>
+  </section>
+
+  <section class="history" id="history">
+    <div class="history-head">
+      <h2 class="sec-title">历史计划</h2>
+      <span class="sec-meta">最近 3 份 · 按更新时间排序</span>
+      <div class="sec-spacer"></div>
+      <button class="btn btn-ghost btn-sm" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6"/><path d="M20 4v7h-7"/></svg>
+        刷新
+      </button>
+    </div>
+    <div class="history-list">
+      <a class="history-row" href="overview.html">
+        <span class="h-city">北京 <span class="h-days">2 天</span></span>
+        <span class="h-dates">2026-12-22 → 12-23</span>
+        <span class="h-summary">1. 预约优先：故宫、天安门广场、雍和宫、恭王府均为实名限流场馆，出行前 1–7 天务必在官方小程序完成预约。 2. 学生党福利：持学生证原件可省约一半门票。</span>
+        <span class="h-updated">12 月 15 日更新</span>
+        <span class="btn btn-ghost btn-sm">打开行程
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+      <a class="history-row" href="overview.html">
+        <span class="h-city">西安 → 成都 <span class="h-days">4 天</span></span>
+        <span class="h-dates">2026-12-20 → 12-23</span>
+        <span class="h-summary">1. 城际交通：西安北至成都东高铁约 3.5 小时，建议提前购票并预留进站时间。 2. 西安段以古城墙、回民街为中心，成都段安排熊猫基地与宽窄巷子。</span>
+        <span class="h-updated">12 月 15 日更新</span>
+        <span class="btn btn-ghost btn-sm">打开行程
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+      <a class="history-row" href="overview.html">
+        <span class="h-city">杭州 <span class="h-days">2 天</span></span>
+        <span class="h-dates">2026-12-18 → 12-19</span>
+        <span class="h-summary">1. 环西湖以步行为主，断桥—白堤—孤山一线适合清晨游览。 2. 灵隐寺需提前预约，飞来峰与寺院门票分开购买。</span>
+        <span class="h-updated">12 月 1 日更新</span>
+        <span class="btn btn-ghost btn-sm">打开行程
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>

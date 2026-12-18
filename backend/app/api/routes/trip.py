@@ -12,7 +12,14 @@ from typing import Any, Dict
 from fastapi import APIRouter, HTTPException, WebSocket, WebSocketDisconnect
 
 from ...agents.trip_planner_agent import get_trip_planner_agent
-from ...models.schemas import TripPlanResponse, TripRequest
+from ...models.schemas import (
+    TripPlanResponse,
+    TripPlanUpdateRequest,
+    TripPlanUpdateResponse,
+    TripRequest,
+    TripTaskCreated,
+    TripTaskStatusResponse,
+)
 from ...services.knowledge_graph_service import build_knowledge_graph
 
 router = APIRouter(prefix="/trip", tags=["旅行规划"])
@@ -281,6 +288,7 @@ async def _update_task_state(
 
 @router.post(
     "/plan",
+    response_model=TripTaskCreated,
     summary="提交旅行规划任务",
     description="异步提交旅行规划请求，立即返回 task_id；可通过 WebSocket 或 /trip/status/{task_id} 获取执行状态",
 )
@@ -491,6 +499,7 @@ async def get_trip_history(limit: int = 10):
 
 @router.get(
     "/status/{task_id}",
+    response_model=TripTaskStatusResponse,
     summary="查询任务状态",
     description="轮询旅行规划任务的执行状态和结果（兼容旧客户端）",
 )
@@ -523,6 +532,41 @@ async def get_task_status(task_id: str):
         "progress": task.get("progress", 0),
         "progress_text": task.get("message", "处理中..."),
     }
+
+
+@router.put(
+    "/{plan_id}",
+    response_model=TripPlanUpdateResponse,
+    summary="保存编辑后的行程",
+    description="持久化用户对已完成行程的编辑（景点顺序/删除、预算金额等），并重建知识图谱",
+)
+async def update_trip_plan(plan_id: str, payload: TripPlanUpdateRequest):
+    """保存编辑后的行程到任务持久化文件。"""
+    task = _get_task(plan_id)
+    if task is None:
+        raise HTTPException(status_code=404, detail="任务不存在")
+    if task.get("status") != "completed":
+        raise HTTPException(status_code=409, detail="行程尚未生成完成，暂不能保存修改")
+
+    request_payload = task.get("request_payload") or {}
+    language = request_payload.get("language") or "zh"
+    graph_data = build_knowledge_graph(payload.plan, language=language)
+    trip_result = TripPlanResponse(
+        success=True,
+        message="旅行计划生成成功",
+        plan_id=task.get("plan_id") or plan_id,
+        data=payload.plan,
+        graph_data=graph_data,
+    )
+    await _update_task_state(plan_id, result=trip_result)
+
+    task_file = _task_file_path(plan_id)
+    updated_at = datetime.fromtimestamp(task_file.stat().st_mtime).isoformat(timespec="seconds")
+    return TripPlanUpdateResponse(
+        plan_id=plan_id,
+        updated_at=updated_at,
+        result=trip_result,
+    )
 
 
 @router.get(

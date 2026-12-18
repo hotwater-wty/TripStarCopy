@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1280" />
+<title>TripStar · 每日行程视觉稿</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Serif+SC:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="mockup.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="home.html" aria-label="TripStar 首页">
+    <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 2.2l2.5 7.3 7.3 2.5-7.3 2.5L12 21.8l-2.5-7.3L2.2 12l7.3-2.5L12 2.2z" fill="currentColor"/>
+      <circle cx="12" cy="12" r="1.6" fill="#0b1117"/>
+    </svg>
+    <span class="brand-name">TripStar</span>
+    <span class="brand-cn">旅途星辰</span>
+  </a>
+  <span class="topbar-context">北京 · 2 天行程</span>
+  <div class="topbar-spacer"></div>
+  <button class="btn btn-ghost btn-sm btn-amber-ink" type="button" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2z"/></svg>
+    行程问答
+  </button>
+  <button class="btn btn-ghost btn-sm" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
+    编辑行程
+  </button>
+  <button class="btn btn-primary btn-sm" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+    导出攻略
+  </button>
+  <button class="pill-select" type="button" aria-label="切换语言">
+    中文
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+  <button class="icon-btn" type="button" aria-label="运行时配置">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.04 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.04H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.09a1.7 1.7 0 0 0 1.02-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.04 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.09a1.7 1.7 0 0 0 1.56 1.02H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.04z"/></svg>
+  </button>
+</header>
+
+<div class="result-shell">
+  <aside class="sidenav">
+    <nav aria-label="行程区块">
+      <a class="sidenav-item" href="overview.html">
+        <svg class="sidenav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.2 5-5 2.2 2.2-5 5-2.2z"/></svg>
+        行程概览
+      </a>
+      <a class="sidenav-item is-active" href="daily.html" aria-current="page">
+        <svg class="sidenav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+        每日行程 <span class="sidenav-count">2 天</span>
+      </a>
+      <a class="sidenav-item" href="#">
+        <svg class="sidenav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M14.6 9.6c-.6-.9-1.5-1.3-2.6-1.3-1.5 0-2.6.8-2.6 1.9 0 2.7 5.4 1.3 5.4 4 0 1.1-1.1 2-2.8 2-1.3 0-2.4-.6-2.9-1.5"/></svg>
+        预算明细 <span class="sidenav-count">¥692</span>
+      </a>
+      <a class="sidenav-item" href="#">
+        <svg class="sidenav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.8 7-11a7 7 0 1 0-14 0c0 5.2 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        景点地图 <span class="sidenav-count">7 处</span>
+      </a>
+      <a class="sidenav-item" href="#">
+        <svg class="sidenav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+        天气信息 <span class="sidenav-count">2 天</span>
+      </a>
+      <a class="sidenav-item" href="#">
+        <svg class="sidenav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="9" r="2.5"/><circle cx="8" cy="18" r="2.5"/><path d="M8.2 7l7.4 1.4M7.2 8.4l.6 7.2M10.4 17.6l5.2-6.6"/></svg>
+        知识图谱
+      </a>
+    </nav>
+    <div class="sidenav-foot">
+      <div class="plan-id-label">Plan ID</div>
+      <div class="plan-id-row">
+        <code>c22d84c2</code>
+        <button class="icon-btn icon-btn-xs" type="button" aria-label="复制计划 ID" style="margin-left:auto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="result-main">
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">每日行程</h1>
+        <p class="page-sub">共 2 天 · 7 个景点 · 6 餐 · 点击天数切换</p>
+      </div>
+    </div>
+
+    <!-- 天数切换 -->
+    <div class="day-tabs" role="tablist" aria-label="选择天数">
+      <button class="day-tab is-active" type="button" role="tab" aria-selected="true">
+        <span class="t1">第 1 天 <span class="chip chip-sky">晴 1℃</span></span>
+        <span class="t2">12 月 22 日 · 周二 · 4 站</span>
+      </button>
+      <button class="day-tab" type="button" role="tab" aria-selected="false">
+        <span class="t1">第 2 天 <span class="chip chip-sky">多云 0℃</span></span>
+        <span class="t2">12 月 23 日 · 周三 · 3 站</span>
+      </button>
+    </div>
+
+    <!-- 当日概述 -->
+    <section class="day-intro">
+      <div class="day-intro-head">
+        <h2 class="day-title">第 1 天 · 北京</h2>
+        <span class="day-date">2026-12-22 · 周二</span>
+        <span class="chip chip-sky chip-dot">白天晴 1℃ · 夜间 -7℃</span>
+      </div>
+      <p class="day-desc">第一天走北京中轴线经典线路：上午先在天安门广场打卡，随后进入故宫博物院（建议 8:30 开门即入，淡季人少、光线好），沿中轴线由南向北一次看完太和殿、乾清宫、御花园，约需 4 小时；下午从神武门出，步行前往景山公园登万春亭俯瞰整座紫禁城，冬季日落早（约 16:50），雪后景色更佳。傍晚乘地铁到什刹海—南锣鼓巷一带逛胡同、吃老北京菜，感受冬日烟火气。全天以步行为主，务必穿防滑保暖鞋与厚外套。</p>
+      <dl class="day-meta">
+        <div>
+          <dt>交通方式</dt>
+          <dd>公共交通（地铁 1 号线天安门东站进出，景区间步行 + 地铁 6/8 号线）</dd>
+        </div>
+        <div>
+          <dt>住宿</dt>
+          <dd>经济型连锁酒店/青年酒店，住国贸 CBD 商圈，地铁 1、10 号线双线换乘方便</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- 景点时间线 -->
+    <div class="block-head">景点安排 <span class="count">4 站</span></div>
+    <div class="timeline">
+      <article class="stop">
+        <div class="stop-card-lg">
+          <div class="photo">
+            <div class="plate"><span class="plate-seal">天</span><span class="plate-name">天安门广场</span></div>
+            <img src="http://localhost:8000/api/poi/image?name=%E5%A4%A9%E5%AE%89%E9%97%A8%E5%B9%BF%E5%9C%BA" alt="" onerror="this.remove()" />
+          </div>
+          <div class="body">
+            <div class="name-row">
+              <span class="order">第 1 站</span>
+              <h3 class="name">天安门广场</h3>
+              <span class="chip">历史地标</span>
+            </div>
+            <div class="facts">
+              <span class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>游览 60 分钟</span>
+              <span class="item">门票 <span class="price is-free">免费</span></span>
+              <span class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.8 7-11a7 7 0 1 0-14 0c0 5.2 7 11 7 11z"/><circle cx="12" cy="10" r="2.2"/></svg>北京市东城区东长安街（天安门城楼南侧）</span>
+            </div>
+            <p class="desc">北京中轴线的起点，免门票打卡点。冬季清晨人少，可看升旗（升旗时间以当日公布为准）、拍天安门城楼与人民英雄纪念碑全景。注意入广场需实名预约并接受安检，务必携带身份证原件；重大活动期间可能临时封闭，以官方最新公告为准。</p>
+            <div class="reserve">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9 16h-18l9-16z"/><path d="M12 10v4.5M12 17.2v.3"/></svg>
+              <span><strong>需实名预约</strong> · 广场参观需实名预约并携带身份证原件过安检，升旗时间与临时封闭情况以官方最新公告为准</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="stop">
+        <div class="stop-card-lg">
+          <div class="photo">
+            <div class="plate"><span class="plate-seal">故</span><span class="plate-name">故宫博物院</span></div>
+            <img src="http://localhost:8000/api/poi/image?name=%E6%95%85%E5%AE%AB%E5%8D%9A%E7%89%A9%E9%99%A2" alt="" onerror="this.remove()" />
+          </div>
+          <div class="body">
+            <div class="name-row">
+              <span class="order">第 2 站</span>
+              <h3 class="name">故宫博物院</h3>
+              <span class="chip">世界文化遗产 / 宫殿</span>
+            </div>
+            <div class="facts">
+              <span class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>游览 240 分钟</span>
+              <span class="item">门票 <span class="price">¥40</span> <span style="color:var(--text-3)">· 学生 ¥20</span></span>
+              <span class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.8 7-11a7 7 0 1 0-14 0c0 5.2 7 11 7 11z"/><circle cx="12" cy="10" r="2.2"/></svg>北京市东城区景山前街 4 号</span>
+            </div>
+            <p class="desc">世界最大规模木结构宫殿建筑群，行程核心。淡季（11 月 1 日至次年 3 月 31 日）成人票 40 元，学生票 20 元（学生票只认全日制本科及以下，线上购票入园也会查学生证原件，需带原件）。推荐路线：午门进—太和殿—中和殿—保和殿—乾清宫—交泰殿—坤宁宫—御花园—神武门出。重要提醒：故宫属全国知名限流场馆，须提前实名预约购票，周一闭馆。</p>
+            <div class="reserve">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9 16h-18l9-16z"/><path d="M12 10v4.5M12 17.2v.3"/></svg>
+              <span><strong>需实名预约</strong> · 须提前实名预约购票，周一闭馆，携带身份证原件入园</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="stop">
+        <div class="stop-card-lg">
+          <div class="photo">
+            <div class="plate"><span class="plate-seal">景</span><span class="plate-name">景山公园</span></div>
+            <img src="http://localhost:8000/api/poi/image?name=%E6%99%AF%E5%B1%B1%E5%85%AC%E5%9B%AD" alt="" onerror="this.remove()" />
+          </div>
+          <div class="body">
+            <div class="name-row">
+              <span class="order">第 3 站</span>
+              <h3 class="name">景山公园</h3>
+              <span class="chip">历史公园</span>
+            </div>
+            <div class="facts">
+              <span class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>游览 60 分钟</span>
+              <span class="item">门票 <span class="price">¥2</span></span>
+              <span class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.8 7-11a7 7 0 1 0-14 0c0 5.2 7 11 7 11z"/><circle cx="12" cy="10" r="2.2"/></svg>北京市西城区景山西街 44 号</span>
+            </div>
+            <p class="desc">位于故宫神武门北侧，登万春亭可俯瞰紫禁城全景，是拍摄北京中轴线的最佳位置之一。冬季门票价格较低，日落前后景色尤佳，注意台阶防滑。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="stop">
+        <div class="stop-card-lg">
+          <div class="photo">
+            <div class="plate"><span class="plate-seal">什</span><span class="plate-name">什刹海</span></div>
+            <img src="http://localhost:8000/api/poi/image?name=%E4%BB%80%E5%88%B9%E6%B5%B7" alt="" onerror="this.remove()" />
+          </div>
+          <div class="body">
+            <div class="name-row">
+              <span class="order">第 4 站</span>
+              <h3 class="name">什刹海</h3>
+              <span class="chip">历史街区 / 水域</span>
+            </div>
+            <div class="facts">
+              <span class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>游览 60 分钟</span>
+              <span class="item">门票 <span class="price is-free">免费</span></span>
+              <span class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.8 7-11a7 7 0 1 0-14 0c0 5.2 7 11 7 11z"/><circle cx="12" cy="10" r="2.2"/></svg>北京市西城区羊房胡同甲 23 号附近</span>
+            </div>
+            <p class="desc">由前海、后海、西海组成的老北京水域，周边胡同、酒吧与老字号餐馆密集。冬季可感受北京胡同烟火气，适合傍晚散步与晚餐。</p>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- 餐饮 -->
+    <div class="block-head">餐饮安排 <span class="count">3 餐 · 合计 ¥125</span></div>
+    <div class="meals">
+      <div class="meal">
+        <span class="type">早餐</span>
+        <span class="mname">庆丰包子铺（前门大街店）</span>
+        <span class="mdesc">包子、炒肝等北京传统早点，靠近天安门广场，方便早餐后步行前往。</span>
+        <span class="mcost">约 ¥25 / 人</span>
+      </div>
+      <div class="meal">
+        <span class="type">午餐</span>
+        <span class="mname">故宫冰窖餐厅 / 景山前街简餐</span>
+        <span class="mdesc">故宫内或神武门外的简餐，建议 11:00 错峰用餐，节省排队时间。</span>
+        <span class="mcost">约 ¥45 / 人</span>
+      </div>
+      <div class="meal">
+        <span class="type">晚餐</span>
+        <span class="mname">什刹海老北京炸酱面馆</span>
+        <span class="mdesc">什刹海胡同里的京味家常菜，推荐炸酱面、爆肚，冬季可配热饮。</span>
+        <span class="mcost">约 ¥55 / 人</span>
+      </div>
+    </div>
+
+    <!-- 住宿 -->
+    <div class="block-head">住宿推荐</div>
+    <div class="hotel">
+      <div>
+        <div class="hotel-name">青年树共享酒店（国贸店） <span class="chip">经济型共享酒店</span></div>
+        <div class="hotel-meta">
+          <span>北京市朝阳区东三环中路 39 号院 8 号楼裙房 3 层</span>
+          <span class="muted">距地铁国贸站约 500 米，1 号线直达天安门东站（约 5 站）</span>
+        </div>
+      </div>
+      <div class="hotel-price">
+        <div class="num">¥250<span class="per"> / 晚</span></div>
+        <div class="per">价格区间 220–320 元 · 评分 4.6</div>
+      </div>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

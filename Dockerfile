@@ -1,68 +1,73 @@
+# syntax=docker/dockerfile:1
+# TripStar 单镜像部署：前端构建为静态资源，由 FastAPI 在生产环境托管（同源，无需单独前端容器）
+
 # ================================
-# 阶段一：构建前端
+# 阶段一：构建前端静态资源
 # ================================
-FROM node:18-slim AS frontend-builder
+FROM node:20-slim AS frontend-builder
 
 WORKDIR /build
 
-# 复制前端依赖文件并安装
-COPY frontend/package.json frontend/package-lock.json* ./
-RUN npm install --registry=https://registry.npmmirror.com
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci --registry=https://registry.npmmirror.com
 
-# 复制前端代码并构建
 COPY frontend/ ./
 
-# 接收构建参数
-ARG VITE_AMAP_WEB_JS_KEY
-ARG VITE_AMAP_SECURITY_JS_CODE
+# 前端构建期变量：API 走同源相对路径；地图 Key 注入 index.html
+ARG VITE_AMAP_WEB_JS_KEY=
+ARG VITE_AMAP_SECURITY_JS_CODE=
+ENV VITE_API_BASE_URL="" \
+    VITE_AMAP_WEB_JS_KEY=${VITE_AMAP_WEB_JS_KEY} \
+    VITE_AMAP_SECURITY_JS_CODE=${VITE_AMAP_SECURITY_JS_CODE}
 
-# 设置构建时环境变量：API 使用相对路径(同源部署)
-ENV VITE_API_BASE_URL=""
-ENV VITE_AMAP_WEB_JS_KEY=${VITE_AMAP_WEB_JS_KEY:-your_amap_web_js_api_key_here}
-ENV VITE_AMAP_SECURITY_JS_CODE=${VITE_AMAP_SECURITY_JS_CODE:-}
-
-# 跳过 vue-tsc 类型检查，直接构建（类型错误不影响运行）
-RUN npx vite build
+# npm run build 会先执行 vue-tsc 类型检查再 vite build
+RUN npm run build
 
 
 # ================================
-# 阶段二：构建最终镜像
+# 阶段二：运行时镜像（Python 3.12 + uv + Node.js）
 # ================================
-FROM python:3.10-slim
+FROM python:3.12-slim
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    UV_DEFAULT_INDEX=https://mirrors.aliyun.com/pypi/simple/ \
+    UV_PYTHON_PREFERENCE=only-system
 
 WORKDIR /app
 
-# 安装系统依赖及 Node.js(用于执行小红书签名引擎)
+# Node.js 用于 pyexecjs 执行小红书签名脚本；curl 用于容器健康检查
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    gcc curl nodejs npm \
+    ca-certificates curl nodejs npm \
     && rm -rf /var/lib/apt/lists/*
 
-# 安装 uv 包管理器
-RUN pip install --no-cache-dir uv -i https://mirrors.aliyun.com/pypi/simple/
+RUN pip install --no-cache-dir uv
 
-# 复制后端依赖并使用 uv 安装
-COPY backend/requirements.txt ./requirements.txt
-RUN pip install --no-cache-dir -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple/
+# 先只复制依赖清单，利用层缓存安装依赖
+COPY backend/pyproject.toml backend/uv.lock backend/package.json backend/package-lock.json ./backend/
 
-# 安装 gunicorn + uvicorn worker
-RUN uv pip install --system --no-cache gunicorn "uvicorn[standard]" -i https://mirrors.aliyun.com/pypi/simple/
+WORKDIR /app/backend
 
-# 预下载 amap-mcp-server（避免首次请求时下载导致超时）
-RUN uvx amap-mcp-server --help || true
+# 后端 Python 依赖（uv 虚拟环境位于 /app/backend/.venv）与 gunicorn
+RUN uv sync --frozen --no-dev \
+    && uv pip install --python /app/backend/.venv/bin/python --no-cache gunicorn
 
-# 复制后端代码并安装 Node.js 依赖
-COPY backend/ ./backend/
-RUN cd backend && npm install --registry=https://registry.npmmirror.com
+# 后端 Node.js 依赖（crypto-js / jsdom，供签名脚本使用）
+RUN npm ci --omit=dev --registry=https://registry.npmmirror.com
 
-# 从阶段一复制前端构建产物
+# 复制后端源码（.dockerignore 已排除 .venv / node_modules / data / tests / 本地 .env）
+COPY backend/ ./
+
+# 前端构建产物：FastAPI 在检测到 /app/frontend/dist 时托管 SPA
+WORKDIR /app
 COPY --from=frontend-builder /build/dist ./frontend/dist
 
-# 复制启动脚本
-COPY start.sh ./start.sh
-RUN sed -i 's/\r$//' ./start.sh
-RUN chmod +x ./start.sh
+# 启动入口（gunicorn + UvicornWorker），监听 0.0.0.0:7860
+COPY scripts/container-entrypoint.sh /usr/local/bin/tripstar-entrypoint
+RUN chmod +x /usr/local/bin/tripstar-entrypoint
 
-# 端口 7860
+ENV HOST=0.0.0.0 \
+    PORT=7860
 EXPOSE 7860
 
-CMD ["./start.sh"]
+ENTRYPOINT ["tripstar-entrypoint"]

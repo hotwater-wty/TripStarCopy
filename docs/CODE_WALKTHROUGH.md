@@ -90,4 +90,8 @@ uv run python -m unittest discover -s tests -v
 > 通过 `app/tools/attraction_sources.py` 的策略降级和 `api/routes/poi.py` 的搜图兜底：小红书退化为“可选增强层”，高德官方 POI（含精准经纬度与官方图床）构成零 Cookie 保底主链路。这样任何人在任何机器上只配高德 Key + 大模型 Key 就能稳定跑通完整体验。
 
 **Q4：如何在不改前端代码的前提下把旧框架彻底替换掉？**
-> 严守**契约边界**：保持 `models/schemas.py`、`api/routes/*` 和 WebSocket 进度事件字段完全一致，用 `agents/trip_planner_agent.py` 作为薄适配层将 LangGraph 的 `astream` 映射为原有的 `plan_trip(request, progress_callback)` 接口。这种“绞杀者模式（Strangler Fig）”能把重构风险锁定在后端内部。
+> 严守**契约边界**：保持 `models/schemas.py`、`api/routes/*` 和 WebSocket 进度事件字段完全一致，用 `agents/trip_planner_agent.py` 作为薄适配层将 LangGraph 的 `astream` 映射为原有的 `plan_trip(request, progress_callback)` 接口。这种“绞杀者模式（Strangler Fig）”能把重构风险锁定在后端内部。这一约束保证了后端重构期间旧前端零改动可用；随后 2026-12 的前端重设计也只依赖 4 项向后兼容的增量接口（`PUT /api/trip/{plan_id}`、`/api/poi/image?name=&city=`、`/api/settings` 脱敏、任务响应模型），详见 [ARCHITECTURE.md](ARCHITECTURE.md) §5。
+
+---
+
+> 运行本项目推荐直接使用 `scripts/start.sh`（启动）、`scripts/check.sh`（自检）、`scripts/stop.sh`（停止），详见 [scripts/README.md](../scripts/README.md)；前端结构、设计 token 与结果页说明见 [ARCHITECTURE.md](ARCHITECTURE.md) §6 与 [redesign/baseline/api-contract.md](redesign/baseline/api-contract.md)。

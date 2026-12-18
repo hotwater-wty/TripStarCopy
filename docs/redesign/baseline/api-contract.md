@@ -2,6 +2,7 @@
 
 快照文件：[`openapi.json`](./openapi.json)（21 paths / 17 schemas，由 `app.openapi()` 生成）。
 重构期间前端只使用本文件列出的协议；后端只做"只增不改"的 4 项改动（见文末）。
+> 实施状态：4 项改动已落地（提交见 `feat/frontend-redesign`），契约测试位于 `backend/tests/test_redesign_api_contracts.py`。
 
 ## 1. 前端消费的端点
 
@@ -68,14 +69,14 @@ type Attraction = {
 ## 3. 前端重构后的取数约定
 
 - 结果页唯一入口：`/result/:planId` → `GET /api/trip/status/{planId}`（完成则直接取 `result`，processing 则订阅 WS）。**移除 sessionStorage 作为数据源**。
-- 运行中任务恢复：路由带 `?task_id=`（提交成功后 `router.push`），刷新后按 `status → ws` 续订。
+- 运行中任务恢复：首页路由带 `?planning=<task_id>`（提交成功后 `router.replace`，刷新后按 `status → ws` 续订）。
 - 规划提交：`POST /api/trip/plan` → 拿 `ws_url` 后订阅 WS 获取进度与结果。
 
 ## 4. 后端只增不改的 4 项改动
 
-1. `PUT /api/trip/{plan_id}`：保存编辑后的 `TripPlan`（校验 plan 存在且 completed；原子写任务 JSON；返回 `{success, plan_id, updated_at}`）。前端编辑保存失败时保留输入并提示失败，不再提示成功。
+1. `PUT /api/trip/{plan_id}`：保存编辑后的 `TripPlan`（校验 plan 存在且 completed：404 / 409；原子写任务 JSON 并重建 `graph_data`；返回 `TripPlanUpdateResponse` = `{success, message, plan_id, updated_at, result?: TripPlanResponse}`）。前端保存失败时保留输入并提示失败，不提示成功。
 2. `/api/poi/image?name=&city=`：缓存键统一为 `(name, city)`，`/photo` 成功结果写入同一缓存；`/image` 与 `/photo` 共享查图链路（修复 OI-02）。
-3. `/api/settings`：GET 不再回传完整密钥/Cookie，改为 `has_xxx: boolean` + `xxx_hint`（尾 4 位）；PUT 只接受显式提交的字段（`exclude_unset`），空值视为清除。
+3. `/api/settings`：GET 不再回传完整密钥/Cookie，改为 `has_xxx: boolean` + `xxx_hint`（尾 4 位）+ 明文字段（`google_maps_proxy` / `openai_base_url` / `openai_model`）；PUT 只接受显式提交的字段（`exclude_unset`），空字符串视为清除，掩码值忽略。
 4. `POST /api/trip/plan` 与 `GET /api/trip/status/{task_id}` 补 `response_model`（`TripTaskCreated` / `TripTaskStatusResponse`），由 `openapi.json` 生成前端类型。
 
 > 不阻塞项（先不动）：`graph_data` 结构、`city`/`cities` 双字段、`/trip/status` 旧客户端标注、`request_payload`、小红书 Cookie、后端托管 `frontend/dist`、FastAPI 旧写法。

@@ -1,6 +1,6 @@
 # TripStar 后端架构说明书（LangChain 1.5 + LangGraph 1.2 蒸馏重构版）
 
-> 本文档面向**架构总览与反向学习**，梳理重构后的整体分层、LangGraph 状态图拓扑、关键工程决策以及与旧版 `hello-agents` 架构的对比。
+> 本文档面向**架构总览与反向学习**，梳理重构后的整体分层、LangGraph 状态图拓扑、关键工程决策以及与旧版 `hello-agents` 架构的对比；文末附 2026-12 前端重设计后的接口边界与前端概览。运行与脚本说明见仓库根目录 [README.md](../README.md) 与 [scripts/README.md](../scripts/README.md)。
 
 ---
 
@@ -23,7 +23,7 @@
 
 ```mermaid
 flowchart LR
-    FE["Vue 3 前端<br/>(契约零改动)"] <-->|"HTTP / WebSocket"| API["FastAPI 路由层<br/>api/routes/*"]
+    FE["Vue 3 + antd v4 前端<br/>(2026-12 重设计)"] <-->|"HTTP / WebSocket"| API["FastAPI 路由层<br/>api/routes/*"]
     API --> Adapter["薄适配层<br/>agents/trip_planner_agent.py"]
     Adapter --> Graph["LangGraph 规划引擎<br/>app/graph/"]
     API --> Chat["伴游问答<br/>services/chat_service.py"]
@@ -75,9 +75,31 @@ flowchart TD
 
 ### 4.2 多源景点与搜图降级（`app/tools/`）
 - **景点调研**：`XHS_COOKIE` 有效时优先用小红书游记提纯；未配置或遇 300011 风控时静默降级至高德官方 POI（含经纬度、评分、参考票价），保证零 Cookie 场景 100% 可用。
-- **景点搜图**：`/api/poi/image` 与 `/api/poi/photo` 优先小红书缓存/直链，失败自动回退高德 POI 官方图片并落盘缓存。
+- **景点搜图**：`/api/poi/image?name=&city=` 与兼容端点 `/api/poi/photo` 共享缓存键 `(name, city)`；优先小红书缓存/直链，失败自动回退高德 POI 官方图片并落盘 `backend/data/photo_cache/`。
 
 ### 4.3 业务 Skill 渐进式装配（`app/skills/`）
 - 每个 Skill 是独立 Markdown（含 YAML Frontmatter：`name`, `description`, `when`, `priority`）。
 - 区分常驻规范（`budget-integrity`、`reservation-check`）与按条件激活规范（`multi-city-transfer` 仅多城加载、`i18n-localization` 仅非中文加载），避免单城中文请求白白塞入无关指令。
 - `SkillRegistry.create_load_skill_tool()` 同步演示了如何把同一套 Skill 目录暴露为 LangChain `@tool` 供自主 Agent 按需拉取。
+
+---
+
+## 5. 前后端接口边界与重设计改动（2026-12）
+
+前端重设计只消费 [redesign/baseline/api-contract.md](redesign/baseline/api-contract.md) 冻结的协议，后端仅做 4 项向后兼容的增量改动（旧接口与字段保持不变）：
+
+1. **`PUT /api/trip/{plan_id}`**：保存编辑后的 `TripPlan`。校验任务存在（404）且已完成（409），原子写回任务文件，并按 `request_payload.language` 调用 `build_knowledge_graph` 重建 `graph_data`，返回 `{success, message, plan_id, updated_at, result}`（`result` 为包含新图谱的 `TripPlanResponse`）。
+2. **`/api/poi/image?name=&city=`**：`proxy_attraction_image` 增加 `city` 参数，`/image` 与 `/photo` 共享 `(name, city)` 缓存，回退高德官方图并缓存到 `backend/data/photo_cache/`。
+3. **`/api/settings` 脱敏**：`get_runtime_settings()` 返回 `has_<key>` + `<key>_hint`（尾四位）与明文字段；`PUT` 路由以 `model_dump(exclude_unset=True)` 只把显式提交的字段交给 `update_runtime_settings()`，空字符串表示清除，回传的掩码值自动忽略。
+4. **响应模型补齐**：`POST /api/trip/plan` 与 `GET /api/trip/status/{task_id}` 增加 `response_model`（`TripTaskCreated` / `TripTaskStatusResponse`），由 `app.openapi()` 导出前端类型基线。
+
+对应契约测试：`backend/tests/test_redesign_api_contracts.py`（7 项，离线可跑）。
+
+## 6. 前端重设计概览
+
+- **技术栈**：Vue 3 + TypeScript + Vite 6 + antd v4（`ConfigProvider` 深色主题）+ ECharts + 高德 JS API 2.0（Google Maps 可选优先，失败 6s 自动降级高德）+ html2canvas。
+- **路由与入口**：`/`（`HomeView`：出发单表单 + 历史计划）、`/result/:planId`（`ResultView`：取数、编辑保存、侧栏六区块导航）。
+- **样式体系**：`frontend/src/styles/tokens.css` 集中维护设计 token 与组件样式（墨蓝底 + 暖纸文字 + 橙色强调；标题 Fraunces / Noto Serif SC，正文 Outfit / PingFang SC）；旧 `global.css`（Paper Kit）与旧视图已移除。
+- **取数约定**：`frontend/src/services/api.ts` 为唯一 API 层（axios + WebSocket）；结果页只用 `GET /api/trip/status/{planId}`（completed 直接取 `result`，processing 订阅 WS）；刷新续等使用首页 `?planning=<task_id>`；不再使用 sessionStorage。
+- **交互能力**：编辑模式（顶栏统一「保存修改 / 取消编辑」，取消恢复整单快照）、每日行程景点换序 / 删除、预算行内改价与「待选项」复原、AI 问答抽屉、运行时配置弹窗（脱敏）、导出 PNG 攻略、中文 / 日本語 / English 切换。
+- **范围说明**：设计基准为桌面端 1280×800（最小宽度 1180px），移动端尺寸适配暂缓。
